@@ -1,5 +1,6 @@
 const $ = id => document.getElementById(id);
-const socket = io();
+const SOCKET_SERVER_URL = 'https://taptyping-github-io.onrender.com';
+const socket = io(SOCKET_SERVER_URL, { transports: ['websocket', 'polling'] });
 let mode = 'classic', game = null, started = false, finished = false, startAt = 0, timer = null, typed = '', correct = 0, opponent = {wpm:0,typed:0}, lastSent = 0;
 let text = '';
 const lobby = $('lobby'), gamePage = $('game'), resultPage = $('result'), typing = $('typing');

@@ -1,65 +1,8 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TapTyping</title><link rel="stylesheet" href="style.css"><link rel="manifest" href="manifest.json">
-</head>
-<body>
-<header>
-  <a class="logo" href="#">tap<i>typing</i></a>
-  <nav><button class="nav active" data-page="test">test</button><button class="nav" data-page="stats">stats</button></nav>
-  <div class="toolbar">
-    <button id="timeMenu" class="tool active">time <span>15</span></button>
-    <button id="wordsMenu" class="tool">words <span>25</span></button>
-    <button id="modeButton" class="tool">mode <span>normal</span></button>
-    <button id="settingsButton" class="tool" title="Settings">⚙</button>
-    <button id="restart" class="tool restart" title="Restart (Tab)">↻</button>
-    <button id="theme" class="tool" title="Theme">☼</button>
-  </div>
-</header>
-<div id="modeMenu" class="mode-menu hidden"></div>
-<div id="settingsPanel" class="settings-panel hidden">
-  <div class="settings-title">settings</div>
-  <label>font size <input id="fontSize" type="range" min="22" max="48" value="32"></label>
-  <label>line height <input id="lineHeight" type="range" min="36" max="60" value="52"></label>
-  <label>caret animation <select id="caretAnimation"><option value="smooth">smooth</option><option value="snappy">snappy</option><option value="off">off</option></select></label>
-  <label>live WPM <input id="liveWpm" type="checkbox" checked></label>
-  <label>live accuracy <input id="liveAcc" type="checkbox" checked></label>
-  <label>keyboard <input id="showKeyboard" type="checkbox"></label>
-  <label>focus mode <input id="focusMode" type="checkbox"></label>
-  <label>error flash <input id="errorFlash" type="checkbox" checked></label>
-</div>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TapTyping Multiplayer</title><link rel="stylesheet" href="style.css"><script src="https://cdn.socket.io/4.8.1/socket.io.min.js" crossorigin="anonymous"></script></head>
+<body><header><a class="logo" href="#">tap<span>typing</span></a><div class="status" id="connection">connecting</div></header>
 <main>
-<section id="test" class="page">
-  <div class="live"><span><b id="wpm">0</b> wpm</span><span><b id="raw">0</b> raw</span><span><b id="acc">100</b>%</span><span><b id="time">15</b><small id="timeUnit">s</small></span></div>
-  <div id="raceBar" class="race-bar hidden"><div><b>you</b><span id="playerRaceWpm">0 WPM</span></div><div class="race-track"><i id="playerRaceFill"></i><i id="ghostRaceFill"></i></div><div><b>ghost</b><span id="ghostRaceWpm">0 WPM</span></div></div>
-  <div id="words" class="words" aria-label="Typing text" tabindex="0"></div>
-  <div id="keyboard" class="keyboard hidden" aria-hidden="true"></div>
-  <div class="hint"><kbd>tab</kbd> restart <span>•</span> click text to focus</div>
-</section>
-<section id="stats" class="page hidden">
-  <div class="head"><h1>stats</h1><p>Your TapTyping history.</p></div>
-  <div class="grid">
-    <div class="stat"><small>best wpm</small><strong id="best">0</strong></div><div class="stat"><small>average wpm</small><strong id="average">0</strong></div>
-    <div class="stat"><small>tests</small><strong id="count">0</strong></div><div class="stat"><small>best accuracy</small><strong id="bestacc">0%</strong></div>
-    <div class="stat"><small>average accuracy</small><strong id="avgacc">0%</strong></div><div class="stat"><small>peak raw</small><strong id="peakraw">0</strong></div>
-    <div class="stat"><small>15s best</small><strong id="best15">0</strong></div><div class="stat"><small>60s best</small><strong id="best60">0</strong></div>
-  </div>
-  <div class="stats-chart"><div class="chart-title">WPM history</div><canvas id="historyGraph"></canvas></div>
-  <div class="recent-head"><span>recent tests</span><button id="clearStats" class="small-button">clear</button></div>
-  <div id="recentTests" class="recent-tests"></div>
-</section>
-</main>
-<div id="resultsOverlay" class="results-overlay hidden">
-  <div class="results-modal">
-    <button id="closeResults" class="close-results">×</button><div id="newBest" class="new-best hidden">NEW PERSONAL BEST</div>
-    <div class="results-title">test complete</div><div id="resultsSubtitle" class="results-subtitle"></div>
-    <div class="results-big"><div><small>wpm</small><strong id="modalWpm">0</strong></div><div><small>raw</small><strong id="modalRaw">0</strong></div><div><small>accuracy</small><strong id="modalAcc">0%</strong></div><div><small>score</small><strong id="modalScore">0</strong></div></div>
-    <div id="compareLine" class="compare-line"></div>
-    <div class="graph-wrap"><div class="graph-label">performance</div><canvas id="wpmGraph"></canvas></div>
-    <div class="modal-details"><span>correct <b id="modalCorrect">0</b></span><span>incorrect <b id="modalIncorrect">0</b></span><span>consistency <b id="modalConsistency">0%</b></span><span>peak <b id="modalPeak">0</b> WPM</span></div>
-    <div class="modal-actions"><button id="redo" class="secondary">redo</button><button id="next" class="primary">next</button></div>
-  </div>
-</div>
-<script src="script.js"></script><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{});}</script>
-</body></html>
+<section id="lobby" class="panel"><p class="eyebrow">MULTIPLAYER</p><h1>Find a match.</h1><p class="muted">Choose a mode and get matched with another player.</p><label for="mode">GAME MODE</label><select id="mode"><option value="classic">Classic · 30 seconds</option><option value="sprint">Sprint · 15 seconds</option><option value="endurance">Endurance · 60 seconds</option><option value="numbers">Numbers · 30 seconds</option><option value="punctuation">Punctuation · 30 seconds</option><option value="code">Code · 30 seconds</option><option value="quote">Quotes · 30 seconds</option><option value="words">50 words</option></select><button id="find" class="primary">Find match</button><div id="queue" class="queue hidden"><span class="spinner"></span><div><b>Searching for opponent</b><small id="queueText">Waiting for another player in this mode…</small></div><button id="cancel" class="secondary">Cancel</button></div><p class="fine">Both players are given the same text. Results are compared when both finish.</p></section>
+<section id="game" class="hidden"><div class="match-head"><div><p class="eyebrow" id="modeLabel">CLASSIC</p><h2>Match in progress</h2></div><div class="clock" id="clock">30</div></div><div class="versus"><div class="player"><small>YOU</small><strong id="myWpm">0</strong><span>WPM</span><div class="track"><i id="myFill"></i></div></div><div class="vs">VS</div><div class="player"><small>OPPONENT</small><strong id="oppWpm">0</strong><span>WPM</span><div class="track"><i id="oppFill"></i></div></div></div><div id="typing" class="typing" tabindex="0" aria-label="Typing text"></div><p class="hint">Click the text and start typing. Backspace corrects the previous character.</p><div id="gameStatus" class="game-status">Waiting to start…</div></section>
+<section id="result" class="panel hidden"><p class="eyebrow">MATCH COMPLETE</p><h1 id="resultTitle">You win.</h1><p class="muted" id="resultSubtitle"></p><div class="result-grid"><div><small>YOUR WPM</small><strong id="resultYou">0</strong></div><div><small>OPPONENT WPM</small><strong id="resultOpponent">0</strong></div></div><button class="primary" id="again">Find another match</button><button class="secondary full" id="lobbyButton">Back to lobby</button></section>
+</main><script src="app.js"></script></body></html>

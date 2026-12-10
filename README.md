@@ -1,29 +1,31 @@
-# TapTyping Multiplayer
+# TapTyping Multiplayer — GitHub Pages + Render
 
-A multiplayer-only typing race with mode-based 1v1 matchmaking. The server pairs players who selected the same mode and sends both players the exact same generated text.
+This project separates the static game frontend from the multiplayer server.
 
-## Deploy to Render
+- **GitHub Pages** hosts `index.html`, `style.css`, and `app.js` from the repository root.
+- **Render** runs `server.js` and handles matchmaking and live Socket.IO updates.
+- The frontend connects to `https://taptyping-github-io.onrender.com`.
 
-1. Create a GitHub repository and upload the contents of this folder (keep `package.json`, `server.js`, `render.yaml`, `words.txt`, and `public/`).
-2. In Render, choose **New → Blueprint** and connect that repository. Render reads `render.yaml` and creates the web service.
-3. Wait for the deploy, then open the `.onrender.com` URL. Share that URL with other players.
+## GitHub Pages deployment
 
-You can also create a Render **Web Service** manually with runtime **Node**, build command `npm install`, start command `npm start`. No environment variables are required; Render supplies `PORT`.
+1. In your existing `taptyping.github.io` repository, replace the root `index.html`, `style.css`, and `app.js` with the three root-level files in this project.
+2. Commit and push.
+3. In GitHub, open **Settings → Pages** and make sure Pages is deployed from the branch and root folder containing `index.html`.
+4. Visit `https://taptyping.github.io`.
 
-## Modes
+Keep `words.txt` and the existing backend files in the repository if you are also using the same repository for Render. The `public/` copies are used if Render serves its own frontend, but GitHub Pages uses the root-level files.
 
-- Classic — 30 seconds
-- Sprint — 15 seconds
-- Endurance — 60 seconds
-- Numbers — 30 seconds
-- Punctuation — 30 seconds
-- Code — 30 seconds
-- Quotes — 30 seconds
-- 50 words
+## Render backend
 
-## Notes
+The Render service uses:
+- Build command: `npm install`
+- Start command: `npm start`
+- Health check path: `/health`
 
-- Matchmaking is separated by game mode.
-- The backend uses Socket.IO over WebSockets and serves the frontend from the same Render service.
-- This is a first multiplayer implementation: player progress is live, but results are based on each player's locally calculated WPM and accuracy. For production-ranked play, move scoring validation to the server and add persistent accounts/rating storage.
-- Render's free instances may spin down when idle, so the first connection after inactivity can take a little longer.
+The `render.yaml`, `package.json`, and `server.js` are included. If your existing Render service is already connected to this repository, committing changes should trigger a redeploy. If Render is connected to a different repository, upload/push the backend files there instead.
+
+## Important
+
+The Render URL is configured in `app.js`. If your Render service URL changes, update `SOCKET_SERVER_URL` in both the root `app.js` and `public/app.js`, then commit the change.
+
+The first connection may take longer if the Render free service has been idle and needs to wake up.
